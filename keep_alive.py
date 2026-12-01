@@ -1,18 +1,22 @@
 import os
-import subprocess
-from http.server import HTTPServer, BaseHTTPRequestHandler
 import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
+        self.send_header("Content-type", "text/plain; charset=utf-8")
         self.end_headers()
-        self.wfile.write(b"OK")
+        if os.path.exists("logs/log.log"):
+            with open("logs/log.log", "rb") as f:
+                data = f.read()
+            self.wfile.write(data[-4000:])
+        else:
+            self.wfile.write(b"OK")
 
 def run_server():
     port = int(os.environ.get("PORT", 10000))
-    server = HTTPServer(("0.0.0.0", port), Handler)
-    server.serve_forever()
+    HTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
 threading.Thread(target=run_server, daemon=True).start()
-subprocess.run(["python", "main.py"])
+os.system("python main.py")

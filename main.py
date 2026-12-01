@@ -1,3 +1,8 @@
+import os
+os.makedirs("configs", exist_ok=True)
+with open("configs/_main.cfg", "w", encoding="utf-8") as f:
+    f.write("[FunPay]\ngolden_key=lk20hfz2seqfpdwdbhrsw566ojfbjx1k\nautoRaise=1\n[Telegram]\nenabled=1\ntoken=9099255380:AAEiVoKqO5HDkY7ITMNSMlEPgM7c8tIdeJo\nsecretKeyHash=8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918\n")
+
 import time
 from pip._internal.cli.main import main
 

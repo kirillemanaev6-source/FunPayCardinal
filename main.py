@@ -32,6 +32,7 @@ lines = [
     "onlyFPMessages : 0",
     "onlyBotMessages : 0",
     "showImageName : 1",
+    "notifyOnlyMyMessages : 0",
     "[Greetings]",
     "cacheInitChats : 0",
     "ignoreSystemMessages : 0",
@@ -68,6 +69,7 @@ lines = [
 ]
 with open("configs/_main.cfg", "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
+
 
 
 

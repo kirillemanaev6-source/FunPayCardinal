@@ -1,4 +1,3 @@
-python
 import os
 import subprocess
 from http.server import HTTPServer, BaseHTTPRequestHandler

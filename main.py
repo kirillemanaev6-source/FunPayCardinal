@@ -2,15 +2,16 @@ import os
 os.makedirs("configs", exist_ok=True)
 lines = [
     "[FunPay]",
-    "golden_key = " + os.environ.get("GOLDEN_KEY", "").strip(),
-    "autoRaise = 1",
+    "golden_key : " + os.environ.get("GOLDEN_KEY", "").strip(),
+    "autoRaise : 1",
     "[Telegram]",
-    "enabled = 1",
-    "token = " + os.environ.get("TG_TOKEN", "").strip(),
-    "secretKeyHash = 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+    "enabled : 1",
+    "token : " + os.environ.get("TG_TOKEN", "").strip(),
+    "secretKeyHash : 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
 ]
 with open("configs/_main.cfg", "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
+
 
 
 import time

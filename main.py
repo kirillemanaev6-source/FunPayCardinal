@@ -68,9 +68,11 @@ lines = [
     "watermark : ",
     "requestsDelay : 4",
     "language : ru",
+    "debug : 1",
 ]
 with open("configs/_main.cfg", "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
+
 
 
 

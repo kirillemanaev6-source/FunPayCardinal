@@ -1,8 +1,13 @@
 import os
+
 os.makedirs("configs", exist_ok=True)
+os.makedirs("storage/cache", exist_ok=True)
+os.makedirs("storage/products", exist_ok=True)
+os.makedirs("logs", exist_ok=True)
+
 lines = [
     "[FunPay]",
-    "golden_key : " + os.environ.get("GOLDEN_KEY", "").strip(),
+    "golden_key : " + os.environ.get("GOLDEN_KEY", ""),
     "user_agent : Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
     "autoRaise : 1",
     "autoResponse : 0",
@@ -13,39 +18,41 @@ lines = [
     "oldMsgGetMode : 0",
     "keepSentMessagesUnread : 0",
     "autoRefunds : 0",
+    "",
     "[Telegram]",
     "enabled : 1",
-    "token : " + os.environ.get("TG_TOKEN", "").strip(),
-    "secretKeyHash : 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+    "token : " + os.environ.get("BOT_TOKEN", ""),
+    "secretKey : Kirill2026",
     "blockLogin : 0",
+    "",
     "[BlockList]",
     "blockDelivery : 0",
     "blockResponse : 0",
-    "blockNewMessageNotification : 0",
-    "blockNewOrderNotification : 0",
-    "blockCommandNotification : 0",
+    "blockNewMessage : 0",
+    "blockNewOrder : 0",
+    "blockCommand : 0",
+    "",
     "[NewMessageView]",
     "includeMyMessages : 1",
     "includeFPMessages : 1",
     "includeBotMessages : 0",
-    "onlyMyMessages : 0",
-    "onlyFPMessages : 0",
-    "onlyBotMessages : 0",
-    "showImageName : 1",
     "notifyOnlyMyMessages : 0",
     "notifyOnlyFPMessages : 0",
     "notifyOnlyBotMessages : 0",
+    "showImageName : 1",
+    "",
     "[Greetings]",
     "cacheInitChats : 0",
     "ignoreSystemMessages : 0",
-    "onlyNewChats : 0",
     "sendGreetings : 0",
-    "greetingsText : Привет!",
+    "greetingsText : Привет, $username!",
     "greetingsCooldown : 2",
+    "",
     "[OrderConfirm]",
     "watermark : 1",
     "sendReply : 0",
-    "replyText : Спасибо за покупку!",
+    "replyText : Спасибо за подтверждение заказа $order_id!",
+    "",
     "[ReviewReply]",
     "star1Reply : 0",
     "star2Reply : 0",
@@ -57,6 +64,7 @@ lines = [
     "star3ReplyText : ",
     "star4ReplyText : ",
     "star5ReplyText : ",
+    "",
     "[Proxy]",
     "enable : 0",
     "ip : ",
@@ -64,14 +72,12 @@ lines = [
     "login : ",
     "password : ",
     "check : 0",
+    "",
     "[Other]",
     "watermark : ",
     "requestsDelay : 4",
     "language : ru",
-    "debug : 1",
 ]
-with open("configs/_main.cfg", "w", encoding="utf-8") as f:
-    f.write("\n".join(lines) + "\n")
 
 
 
